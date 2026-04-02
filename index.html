@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Plate — Your Personal Recipe Companion</title>
+  <meta name="description" content="Clean Plate is a beautifully simple recipe app that helps you organize, scale, and cook your favorite recipes with ease.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF8F5;
+      --charcoal: #1A1A1A;
+      --sage: #7C9082;
+      --sage-dark: #5A6B5E;
+      --sage-light: #A3BDA9;
+      --warm-gray: #E8E4DF;
+      --off-white: #F0EDE8;
+      --midnight: #121212;
+      --tomato: #C4523B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      background: var(--cream);
+      z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--warm-gray); }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--charcoal);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a.btn { opacity: 1; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--sage);
+      color: white;
+    }
+    .btn-primary:hover { box-shadow: 0 4px 20px rgba(124,144,130,0.35); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--sage);
+    }
+    .btn-ghost:hover { background: var(--warm-gray); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sage);
+      border: 2px solid var(--sage);
+    }
+    .btn-outline:hover { background: var(--sage); color: white; }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 100px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--sage-light);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--charcoal);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--charcoal);
+      opacity: 0.6;
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-visual {
+      margin-top: 64px;
+      position: relative;
+    }
+    .hero-mockup {
+      max-width: 320px;
+      margin: 0 auto;
+      background: var(--cream);
+      border-radius: 32px;
+      border: 3px solid var(--warm-gray);
+      padding: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .mockup-header {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+    .mockup-sub {
+      font-size: 13px;
+      opacity: 0.5;
+      margin-bottom: 16px;
+    }
+    .mockup-card {
+      background: var(--warm-gray);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+    }
+    .mockup-card-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .mockup-card-meta {
+      font-size: 12px;
+      opacity: 0.5;
+    }
+    .mockup-mascot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--off-white);
+      border: 2px solid var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      position: absolute;
+      bottom: -8px;
+      right: calc(50% - 180px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Features */
+    .features {
+      padding: 100px 0;
+    }
+    .features-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .features-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+    .features-header p {
+      font-size: 16px;
+      opacity: 0.6;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--off-white);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--sage);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      opacity: 0.6;
+      line-height: 1.7;
+    }
+
+    /* How it works */
+    .how-it-works {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .how-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .how-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+    .how-header p {
+      font-size: 16px;
+      opacity: 0.6;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .step {
+      text-align: center;
+    }
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin: 0 auto 20px;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 14px;
+      opacity: 0.6;
+      line-height: 1.7;
+    }
+
+    /* Showcase */
+    .showcase {
+      padding: 100px 0;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .showcase-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .showcase-text p {
+      font-size: 16px;
+      opacity: 0.6;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .showcase-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .showcase-features li {
+      font-size: 15px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .showcase-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--sage-light);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .showcase-visual {
+      background: var(--off-white);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .showcase-recipe {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1px solid var(--warm-gray);
+    }
+    .showcase-recipe-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .showcase-recipe-meta {
+      font-size: 13px;
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+    .showcase-pill {
+      display: inline-block;
+      background: var(--sage);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* Pricing */
+    .pricing {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .pricing-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+    .pricing-header p {
+      font-size: 16px;
+      opacity: 0.6;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 36px 32px;
+      border: 2px solid var(--warm-gray);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+    .pricing-card.featured {
+      border-color: var(--sage);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: "Most Popular";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sage);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 100px;
+    }
+    .pricing-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .pricing-price {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+    .pricing-period {
+      font-size: 14px;
+      opacity: 0.5;
+      margin-bottom: 24px;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    .pricing-features li {
+      font-size: 14px;
+      padding: 6px 0;
+      opacity: 0.7;
+    }
+    .pricing-features li::before {
+      content: "\2713  ";
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 100px 0;
+      text-align: center;
+    }
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 44px);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .cta p {
+      font-size: 16px;
+      opacity: 0.6;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--warm-gray);
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--charcoal);
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy {
+      font-size: 13px;
+      opacity: 0.4;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate {
+      opacity: 0;
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+    .animate-d1 { animation-delay: 0.1s; }
+    .animate-d2 { animation-delay: 0.2s; }
+    .animate-d3 { animation-delay: 0.3s; }
+    .animate-d4 { animation-delay: 0.4s; }
+
+    /* Scroll animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .feature-card.fade-in:nth-child(2) { transition-delay: 0.05s; }
+    .feature-card.fade-in:nth-child(3) { transition-delay: 0.1s; }
+    .feature-card.fade-in:nth-child(4) { transition-delay: 0.15s; }
+    .feature-card.fade-in:nth-child(5) { transition-delay: 0.2s; }
+    .feature-card.fade-in:nth-child(6) { transition-delay: 0.25s; }
+    .step.fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .step.fade-in:nth-child(3) { transition-delay: 0.2s; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 48px 0 64px; }
+      .features, .how-it-works, .showcase, .pricing, .cta { padding: 64px 0; }
+      .showcase-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero-mockup { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <div class="container">
+      <a href="#" class="logo">Clean Plate</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download" class="btn btn-primary">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge animate">Available on iOS & Android</div>
+      <h1 class="animate animate-d1">Cooking made <em>simple</em></h1>
+      <p class="animate animate-d2">
+        Save recipes from anywhere, scale ingredients with AI, and cook with a distraction-free focus mode. Clean Plate is the only recipe app you need.
+      </p>
+      <div class="hero-ctas animate animate-d3">
+        <a href="#download" class="btn btn-primary">Download Free</a>
+        <a href="#features" class="btn btn-ghost">See Features</a>
+      </div>
+      <div class="hero-visual animate animate-d4">
+        <div class="hero-mockup">
+          <div class="mockup-header">Clean Plate</div>
+          <div class="mockup-sub">3/5 saved</div>
+          <div class="mockup-card">
+            <div class="mockup-card-title">Spaghetti Aglio e Olio</div>
+            <div class="mockup-card-meta">Dinner &middot; 5 min + 15 min &middot; 4 srv</div>
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-card-title">Caesar Salad</div>
+            <div class="mockup-card-meta">Lunch &middot; 10 min &middot; 2 srv</div>
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-card-title">Banana Bread</div>
+            <div class="mockup-card-meta">Baking &middot; 10 min + 60 min &middot; 10 srv</div>
+          </div>
+        </div>
+        <div class="mockup-mascot" title="Plato the chef">&#129490;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <h2>Everything you need to cook</h2>
+        <p>A thoughtfully designed set of features that make cooking more enjoyable, not more complicated.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">+</div>
+          <h3>Import Any Recipe</h3>
+          <p>Paste a URL from any recipe website. Our AI extracts the recipe instantly, stripping away ads and life stories.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="font-size:16px;font-weight:700;">g/oz</div>
+          <h3>AI Unit Conversion</h3>
+          <p>Toggle between imperial and metric with a tap. AI handles tricky conversions like "1 stick butter" to grams.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="font-size:16px;font-weight:700;">2x</div>
+          <h3>Smart Scaling</h3>
+          <p>Scale recipes from 1x to 5x with a tap. AI recalculates every ingredient so you never have to do the math.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="font-size:16px;font-weight:700;">&check;</div>
+          <h3>Focus Mode</h3>
+          <p>Distraction-free cooking with step-by-step instructions, ingredient checkboxes, and screen-on lock.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="font-size:18px;">&#9998;</div>
+          <h3>Edit Recipes</h3>
+          <p>Customize any recipe. Change ingredients, adjust instructions, or tweak servings to make it your own.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="font-size:16px;font-weight:700;">&#9790;</div>
+          <h3>Dark Mode</h3>
+          <p>Beautiful in any light. A warm dark theme that's easy on the eyes for late-night cooking sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div class="how-header">
+        <h2>Three steps to dinner</h2>
+        <p>From finding a recipe online to plating up, Clean Plate keeps it effortless.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Save a Recipe</h3>
+          <p>Paste a URL or manually add your own. Our AI pulls out just the recipe, nothing else.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Customize</h3>
+          <p>Scale servings, convert units, or edit ingredients. Make every recipe fit your needs.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Start Cooking</h3>
+          <p>Enter focus mode. Check off ingredients and steps as you go. Your screen stays on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section class="showcase">
+    <div class="container">
+      <div class="showcase-grid">
+        <div class="showcase-text">
+          <h2>AI that actually helps in the kitchen</h2>
+          <p>
+            Clean Plate uses AI where it matters. No gimmicks, just genuinely useful conversions and scaling that save you time and mental math.
+          </p>
+          <ul class="showcase-features">
+            <li><span class="showcase-check">&check;</span> Precise volume-to-weight conversions</li>
+            <li><span class="showcase-check">&check;</span> Ingredient-aware scaling (no "0.33 eggs")</li>
+            <li><span class="showcase-check">&check;</span> Handles tricky items like butter sticks and cups of flour</li>
+            <li><span class="showcase-check">&check;</span> Results cached for instant toggling</li>
+          </ul>
+          <a href="#download" class="btn btn-primary">Get Started</a>
+        </div>
+        <div class="showcase-visual">
+          <div class="showcase-recipe">
+            <div class="showcase-recipe-title">Banana Bread</div>
+            <div class="showcase-recipe-meta">Baking &middot; 10 min + 60 min</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="showcase-pill">10 servings</span>
+              <span class="showcase-pill" style="background:var(--sage-light);">Metric</span>
+            </div>
+          </div>
+          <div class="showcase-recipe">
+            <div style="font-size:14px;opacity:0.7;line-height:1.8;">
+              <div>&bull; 360g all-purpose flour</div>
+              <div>&bull; 300g sugar</div>
+              <div>&bull; 4 ripe bananas, mashed</div>
+              <div>&bull; 113g butter, melted</div>
+              <div>&bull; 2 large eggs</div>
+              <div>&bull; 5ml vanilla extract</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="pricing-header">
+        <h2>Start free, upgrade when you want</h2>
+        <p>Clean Plate is free to use with 5 recipes. Go Pro for unlimited recipes and priority features.</p>
+      </div>
+      <div class="pricing-cards">
+        <div class="pricing-card">
+          <h3>Free</h3>
+          <div class="pricing-price">$0</div>
+          <div class="pricing-period">forever</div>
+          <ul class="pricing-features">
+            <li>Up to 5 saved recipes</li>
+            <li>AI recipe import</li>
+            <li>Unit conversion</li>
+            <li>Servings scaling</li>
+            <li>Focus cooking mode</li>
+            <li>Dark mode</li>
+          </ul>
+          <a href="#download" class="btn btn-outline" style="width:100%;">Download Free</a>
+        </div>
+        <div class="pricing-card featured">
+          <h3>Pro</h3>
+          <div class="pricing-price">$1.99</div>
+          <div class="pricing-period">per month &middot; or $14.99/year (save 37%)</div>
+          <ul class="pricing-features">
+            <li>Up to 50 saved recipes</li>
+            <li>Everything in Free</li>
+            <li>Unlimited recipe scraping</li>
+            <li>Storage packs available (+50 each)</li>
+            <li>Up to 200 recipes with packs</li>
+            <li>Support development</li>
+          </ul>
+          <a href="#download" class="btn btn-primary" style="width:100%;">Get Pro</a>
+        </div>
+        <div class="pricing-card">
+          <h3>Lifetime</h3>
+          <div class="pricing-price">$59.99</div>
+          <div class="pricing-period">one-time payment</div>
+          <ul class="pricing-features">
+            <li>Everything in Pro</li>
+            <li>Up to 50 saved recipes</li>
+            <li>Pay once, keep forever</li>
+            <li>All future updates included</li>
+            <li>Storage packs available (+50 each)</li>
+            <li>Support development</li>
+          </ul>
+          <a href="#download" class="btn btn-outline" style="width:100%;">Get Lifetime</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="download">
+    <div class="container">
+      <h2>Ready to simplify your cooking?</h2>
+      <p>Download Clean Plate and start organizing your recipes today. It takes less than a minute.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary" style="padding:16px 40px;font-size:16px;">Download for iOS</a>
+        <a href="#" class="btn btn-outline" style="padding:16px 40px;font-size:16px;">Download for Android</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <span class="logo" style="font-size:18px;">Clean Plate</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:cleanplate.help@gmail.com">Support</a>
+      </div>
+      <span class="footer-copy">&copy; 2026 Clean Plate. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav border on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Scroll-triggered fade-in for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.feature-card, .step, .showcase-grid, .pricing-card').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

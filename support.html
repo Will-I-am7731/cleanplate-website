@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support - Clean Plate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --charcoal: #2D2D2D;
+      --sage: #7C9A6E;
+      --sage-light: #A3B899;
+      --warm-gray: #E8E4DF;
+      --off-white: #F5F2ED;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--warm-gray);
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; max-width: 960px; }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .back-link {
+      font-size: 14px;
+      color: var(--sage);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--warm-gray);
+      margin-bottom: 48px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+    header p {
+      opacity: 0.6;
+      font-size: 16px;
+      max-width: 480px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin: 40px 0 16px;
+    }
+    h2:first-of-type { margin-top: 0; }
+    p { margin-bottom: 16px; }
+    a { color: var(--sage); }
+
+    .contact-card {
+      background: var(--off-white);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+      border: 1px solid var(--warm-gray);
+    }
+    .contact-card h3 {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .contact-card p {
+      margin-bottom: 0;
+      opacity: 0.7;
+      font-size: 14px;
+    }
+    .contact-card a {
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--warm-gray);
+      padding: 20px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item h3 {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .faq-item p {
+      margin-bottom: 0;
+      opacity: 0.7;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1px solid var(--warm-gray);
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo">Clean Plate</a>
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Support</h1>
+      <p>Need help with Clean Plate? We're here for you. Check the FAQs below or get in touch directly.</p>
+    </header>
+
+    <h2>Contact Us</h2>
+    <div class="contact-card">
+      <h3>Email Support</h3>
+      <p>For bug reports, feature requests, or general questions:</p>
+      <p><a href="mailto:cleanplate.help@gmail.com">cleanplate.help@gmail.com</a></p>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>How do I import a recipe?</h3>
+      <p>Tap the "+" button on the home screen, paste a recipe URL from any website, and tap Import. Our AI will extract the recipe automatically, stripping away ads and unnecessary content.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I convert between imperial and metric?</h3>
+      <p>Open a recipe and tap "Edit" in the top right. You'll find the imperial/metric toggle there. The AI handles tricky conversions like butter sticks and cups of flour.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I scale a recipe?</h3>
+      <p>On the recipe detail screen, tap the servings text (e.g., "4 servings"). A panel will expand with multiplier chips (1x, 2x, 3x, etc.) and a stepper for fine-tuning.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What is Focus Mode?</h3>
+      <p>Focus Mode gives you a distraction-free cooking view. Tap "Start Cooking" on any recipe to enter it. You can check off ingredients and steps as you go, and your screen stays on so you don't have to keep tapping it.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How many recipes can I save?</h3>
+      <p>The free tier lets you save up to 5 recipes. Pro ($1.99/month or $14.99/year) increases this to 50. You can add storage packs ($0.99/month each) for an additional 50 recipes per pack, up to 200 total.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I cancel my subscription?</h3>
+      <p>Subscriptions are managed through your device's app store. On iOS, go to Settings &gt; Apple ID &gt; Subscriptions. On Android, go to Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions. Your recipes remain saved after canceling.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I edit a recipe after importing it?</h3>
+      <p>Yes. Tap "Edit" at the top of any recipe to modify the title, ingredients, instructions, prep/cook time, servings, or category. Tap "Save" when you're done.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Where are my recipes stored?</h3>
+      <p>All recipes are stored locally on your device. We don't have access to your saved recipes. If you uninstall the app, your recipes will be deleted.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>The recipe import didn't work correctly. What should I do?</h3>
+      <p>Some websites use unusual formatting that can trip up the AI. You can tap "Edit" to manually fix any issues, or try reimporting the recipe. If a specific site consistently fails, let us know at <a href="mailto:cleanplate.help@gmail.com">cleanplate.help@gmail.com</a> and we'll look into it.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do I need an internet connection?</h3>
+      <p>You need internet to import recipes and use AI features (unit conversion, servings scaling). Once a recipe is saved, you can view it and use Focus Mode offline.</p>
+    </div>
+
+    <footer>
+      &copy; 2026 Clean Plate. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

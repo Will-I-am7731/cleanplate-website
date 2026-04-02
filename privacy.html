@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Clean Plate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --charcoal: #2D2D2D;
+      --sage: #7C9A6E;
+      --warm-gray: #E8E4DF;
+      --off-white: #F5F2ED;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--warm-gray);
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .container { display: flex; align-items: center; justify-content: space-between; max-width: 960px; }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .back-link {
+      font-size: 14px;
+      color: var(--sage);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--warm-gray);
+      margin-bottom: 48px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+    header p {
+      opacity: 0.5;
+      font-size: 14px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin: 40px 0 16px;
+    }
+    h3 {
+      font-weight: 600;
+      font-size: 16px;
+      margin: 24px 0 8px;
+    }
+    p, ul { margin-bottom: 16px; }
+    ul { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--sage); }
+    footer {
+      margin-top: 64px;
+      padding: 32px 0;
+      border-top: 1px solid var(--warm-gray);
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo">Clean Plate</a>
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: April 1, 2026</p>
+    </header>
+
+    <h2>Overview</h2>
+    <p>Clean Plate ("we", "our", "us") is committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights regarding your information.</p>
+    <p>The short version: your recipes stay on your device. We don't sell your data. We collect the minimum information needed to make the app work.</p>
+
+    <h2>Data We Collect</h2>
+
+    <h3>Data stored on your device</h3>
+    <ul>
+      <li><strong>Recipes</strong> &mdash; All recipes you save are stored locally on your device using SQLite. We do not have access to your saved recipes.</li>
+      <li><strong>Preferences</strong> &mdash; Settings like dark mode preference are stored locally.</li>
+    </ul>
+
+    <h3>Data processed by our servers</h3>
+    <ul>
+      <li><strong>Recipe URLs</strong> &mdash; When you import a recipe by URL, the URL is sent to our server to extract recipe content. We do not log or store these URLs after processing.</li>
+      <li><strong>Ingredient conversion requests</strong> &mdash; When you convert units or scale servings, ingredient text is sent to our server for AI processing. This data is not stored after the response is returned.</li>
+    </ul>
+
+    <h3>Data collected by third parties</h3>
+    <ul>
+      <li><strong>RevenueCat</strong> &mdash; We use RevenueCat to manage in-app subscriptions. RevenueCat may collect anonymized purchase data and device identifiers. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.</li>
+      <li><strong>Expo / React Native</strong> &mdash; The app framework may collect basic crash and performance data. No personal information is included.</li>
+    </ul>
+
+    <h2>Data We Do Not Collect</h2>
+    <ul>
+      <li>We do not collect your name, email address, or account information (no account is required)</li>
+      <li>We do not track your location</li>
+      <li>We do not use advertising SDKs or sell data to advertisers</li>
+      <li>We do not use analytics or tracking pixels</li>
+      <li>We do not access your contacts, photos, or other device data</li>
+    </ul>
+
+    <h2>AI Processing</h2>
+    <p>Clean Plate uses Anthropic's Claude API to power recipe scraping, ingredient conversion, and servings scaling. When these features are used:</p>
+    <ul>
+      <li>Recipe URLs and ingredient text are sent to Anthropic's API for processing</li>
+      <li>Anthropic does not use API inputs to train their models (per their <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">API privacy policy</a>)</li>
+      <li>Data is processed in real time and not stored by our servers after the response</li>
+    </ul>
+
+    <h2>In-App Purchases</h2>
+    <p>Subscriptions are processed through Apple's App Store or Google Play. Payment information is handled entirely by Apple/Google &mdash; we never see or store your payment details. RevenueCat manages subscription status using anonymous app user IDs.</p>
+
+    <h2>Data Security</h2>
+    <p>We implement reasonable security measures including:</p>
+    <ul>
+      <li>CORS restrictions on our server endpoints</li>
+      <li>Rate limiting to prevent abuse</li>
+      <li>URL validation to prevent server-side request forgery</li>
+      <li>No persistent storage of user data on our servers</li>
+    </ul>
+
+    <h2>Children's Privacy</h2>
+    <p>Clean Plate does not knowingly collect data from children under 13. The app does not require an account and stores all data locally on the device.</p>
+
+    <h2>Your Rights</h2>
+    <p>Since your recipe data is stored locally on your device, you have full control over it at all times. You can:</p>
+    <ul>
+      <li>Delete any recipe from the app</li>
+      <li>Delete all data by uninstalling the app</li>
+      <li>Cancel your subscription at any time through your device's app store settings</li>
+    </ul>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+
+    <h2>Contact</h2>
+    <p>If you have questions about this privacy policy, please contact us at <a href="mailto:cleanplate.help@gmail.com">cleanplate.help@gmail.com</a>.</p>
+
+    <footer>
+      &copy; 2026 Clean Plate. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
